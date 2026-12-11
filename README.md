@@ -9,6 +9,15 @@ peringatan keras.
 
 > Live demo & video demo: tautan ditambahkan sebelum submit (15 Des 2026).
 
+## Screenshot (data live)
+
+Analisis live BONK (`DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`),
+11 Des 2026 — skor 77,6/100 PASS, sitasi endpoint + timestamp berlabel
+`[live]`, termasuk peringatan keras yang memang terdeteksi saat itu
+(data CoinGecko tidak cocok dengan Solana RPC):
+
+![Hasil analisis live BONK: skor 77,6/100 PASS dengan sitasi live](docs/screenshots/03-analyze-live-bonk.png)
+
 ## Screenshot (DEMO_MODE, fixture)
 
 ![Halaman utama SaringSol](docs/screenshots/01-home.png)
