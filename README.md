@@ -7,8 +7,13 @@ cross-check Solana RPC → skor risiko deterministik 0–100 (PASS / WATCH / AVO
 timestamp). Token masuk watchlist dan dipantau; alert Telegram bila muncul
 peringatan keras.
 
-> Screenshot: `docs/screenshots/` (ditambahkan sebelum submit).
 > Live demo & video demo: tautan ditambahkan sebelum submit (15 Des 2026).
+
+## Screenshot (DEMO_MODE, fixture)
+
+![Halaman utama SaringSol](docs/screenshots/01-home.png)
+
+![Hasil analisis demo: skor 86,9/100 PASS dengan sitasi fixture](docs/screenshots/02-analyze-demo.png)
 
 ## Setup
 
