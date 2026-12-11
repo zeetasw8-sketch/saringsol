@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaringSol — Saring Token Solana</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+  input { width: 100%; padding: .6rem; font-family: monospace; }
+  button { padding: .6rem 1.2rem; margin-top: .5rem; cursor: pointer; }
+  pre { background: #111; color: #eee; padding: 1rem; white-space: pre-wrap; border-radius: 8px; }
+  .verdict { font-size: 1.4rem; font-weight: 700; }
+  footer { color: #666; font-size: .85rem; margin-top: 2rem; }
+</style>
+</head>
+<body>
+<h1>SaringSol</h1>
+<p>Tempel mint address token Solana — agent menilai risiko 0–100 dengan sitasi data.
+Bukan nasihat finansial.</p>
+<input id="mint" placeholder="Mint address Solana (base58)">
+<button id="go">Analisis</button>
+<button id="phantom">Connect Phantom</button>
+<p class="verdict" id="verdict"></p>
+<pre id="out" hidden></pre>
+<footer>Data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a> ·
+Cross-check Solana RPC · Dibangun selama Superteam Long Tail hackathon (1–15 Des 2026)</footer>
+<script>
+const out = document.getElementById('out');
+const verdict = document.getElementById('verdict');
+document.getElementById('go').onclick = async () => {
+  const mint = document.getElementById('mint').value.trim();
+  verdict.textContent = 'Menganalisis…';
+  out.hidden = true;
+  try {
+    const r = await fetch('/analyze', {method: 'POST',
+      headers: {'content-type': 'application/json'}, body: JSON.stringify({mint})});
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.detail || r.status);
+    verdict.textContent = `Skor ${data.score}/100 → ${data.verdict}` +
+      (data.demo_mode ? ' (DEMO_MODE: fixture)' : '');
+    out.textContent = data.memo;
+    out.hidden = false;
+  } catch (e) {
+    verdict.textContent = 'Gagal: ' + e.message;
+  }
+};
+// Phantom sign-in: sign a message only — no transaction, no private key.
+document.getElementById('phantom').onclick = async () => {
+  if (!window.solana?.isPhantom) { verdict.textContent = 'Phantom tidak terdeteksi.'; return; }
+  const resp = await window.solana.connect();
+  const msg = new TextEncoder().encode('SaringSol sign-in: ' + resp.publicKey.toString());
+  await window.solana.signMessage(msg, 'utf8');
+  verdict.textContent = 'Wallet terhubung: ' + resp.publicKey.toString();
+};
+</script>
+</body>
+</html>

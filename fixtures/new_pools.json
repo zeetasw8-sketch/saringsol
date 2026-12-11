@@ -1,0 +1,1 @@
+{"_fixture":true,"_note":"Sanitized illustrative fixture for DEMO_MODE. Structure mirrors the CoinGecko new_pools/megafilter response; values are example data, not live market data.","data":[{"attributes":{"name":"FIX / SOL","pool_created_at":"2026-12-01T00:00:00Z","reserve_in_usd":"385000","volume_usd":{"h24":"512000"}},"id":"solana_fixturepool","type":"pool"}]}
